@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'My Bookshelf' }) %>
+
+<section class="'sort-section">
+    <h2>My Reading List</h2>
+    <div class = "sort-links">
+        <a href="/?sort-recency" class="<%= sort ===  'recency' ? 'active' : '' %>">Recent</a>
+        <a href="/?sort-rating" class="<%= sort === 'rating' ? 'active' : '' %>">Rating</a>
+        <a href="/?sort-title" class="<%= sort === 'title' ? 'active' : '' %>">Title</a>
+    </div>
+</section>
+
+<section class="books-grid">
+  <% if (books.length === 0) { %>
+    <p class="empty-state">No books added yet. <a href="/new">Add your first one!</a></p>
+  <% } else { %>
+    <% books.forEach(book => { %>
+      <div class="book-card">
+        <div class="book-cover">
+          <% if (book.cover_url) { %>
+            <img src="<%= book.cover_url %>" alt="Cover of <%= book.title %>">
+          <% } else { %>
+            <div class="cover-placeholder">No cover</div>
+          <% } %>
+        </div>
+        <div class="book-info">
+          <h3><%= book.title %></h3>
+          <p class="author"><%= book.author %></p>
+          <p class="rating">⭐ <%= book.rating || 'N/A' %></p>
+          <% if (book.read_date) { %>
+            <p class="date">Read on <%= new Date(book.read_date).toDateString() %></p>
+          <% } %>
+          <% if (book.notes) { %>
+            <p class="notes"><%= book.notes %></p>
+          <% } %>
+        </div>
+        <div class="book-actions">
+          <a href="/<%= book.id %>/edit" class="btn btn-outline">Edit</a>
+          <form action="/<%= book.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this book?');">
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

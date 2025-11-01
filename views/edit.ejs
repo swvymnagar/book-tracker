@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: 'Edit ' + book.title }) %>
+
+<h2>Edit Book</h2>
+
+<form action="/<%= book.id %>?_method=PUT" method="POST" class="form-card">
+  <label>Title</label>
+  <input type="text" name="title" value="<%= book.title %>" required>
+
+  <label>Author</label>
+  <input type="text" name="author" value="<%= book.author %>">
+
+  <label>Rating (1–5)</label>
+  <input type="number" name="rating" min="1" max="5" value="<%= book.rating %>">
+
+  <label>Cover Type</label>
+  <input type="text" name="cover_type" value="<%= book.cover_type %>">
+
+  <label>Cover ID</label>
+  <input type="text" name="cover_id" value="<%= book.cover_id %>">
+
+  <label>Read Date</label>
+  <input type="date" name="read_date" value="<%= book.read_date ? book.read_date.toISOString().split('T')[0] : '' %>">
+
+  <label>Notes</label>
+  <textarea name="notes" rows="4"><%= book.notes %></textarea>
+
+  <button type="submit" class="btn btn-primary">Save Changes</button>
+  <a href="/" class="btn btn-outline">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

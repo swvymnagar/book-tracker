@@ -1,0 +1,31 @@
+<%- include('partials/header', {title: 'Add a new Book'}) %>
+
+<h2>Add a new Book</h2>
+
+<form action="/" method="POST" class="form-card">
+    <label>Title</label>
+    <input type="text" name="title" required />
+
+    <label>Author</label>
+    <input type="text" name="author" />
+
+    <label>Rating (1-5)</label>
+    <input type="number" name="rating" min="1" max="5" />
+
+    <label>Cover Type (e.g. isbn)</label>
+    <input type = "text" name="cover_type" />
+    
+    <label>Cover ID</label>
+    <input type="text" name="cover_id">
+
+    <label>Read Date</label>
+    <input type="date" name="read_date">
+
+    <label>Notes</label>
+    <textarea name="notes" rows="4"></textarea>
+
+    <button type="submit" class="btn btn-primary">Add Book</button>
+    <a href="/" class="btn btn-outline">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>
